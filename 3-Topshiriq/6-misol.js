@@ -1,11 +1,10 @@
-
 function nested(n) {
-  let result = 0
-  for (let i = 0; i < n.length; i++){
-      for (let j = 0; j < i; i++){
-        let result = [i,j]
-      }
-    return result
+  for (let i = 1; i <= n; i++) {
+    let result = "*"
+    for (let j = 1; j < i; j++) {
+      result+= "*"
+    }
+    console.log(result)
   }
 }
-
+nested(5)

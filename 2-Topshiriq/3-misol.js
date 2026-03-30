@@ -1,20 +1,15 @@
 function getDiscount(userType, price) {
- // let res = userType === 'admin' ? (price=price % 30) : userType === "member" ? price % 15 :
- //  userType === "guest"  ? 'chegirma yuq' : price
- //  return res
-  if (userType === 'admin') {
-    if (price < 0) {
-      throw new Error = 'narx manfiy bulishi mumkin emas'
-    }
-    price=price*0.7
-  } else if (userType === 'member') {
-    price=price*0.85
-  } else if (userType === 'guest') {
-    console.log('chegirma yuq')
+  if (price < 0) {
+    throw new Error("Narx manfiy bo'lishi mumkin emas");
   }
-  return price
+  let tekshirish = userType === "admin" ? 0.7 : userType === "member" ? 0.85 : userType === "guest" ? 0 : null; 
+
+  let nulish = tekshirish ?? 0;
+  return price * (nulish);
 }
-
-
-let result = getDiscount('admin', 20)
-console.log(result)
+try {
+  console.log("Admin narxi:", getDiscount("admin", 100));    // 70 
+  console.log("Xato holati:", getDiscount("admin", -50));    // Error otadi
+} catch (error) {
+  console.error(error.message);
+}
